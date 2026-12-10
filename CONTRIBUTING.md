@@ -1,5 +1,9 @@
 # Adding your game
 
+**Got a single `.html` file?** You don't need any of this. Open the hub, drag the file onto the page (or press **Add a game**), give it a name and publish. You'll need the hub passcode from whoever runs it.
+
+The guide below is for games with lots of files, like images, sounds or an engine export.
+
 Any game that runs in a web browser works: plain HTML/JS, canvas, Phaser, PixiJS, Three.js, or an HTML5 export from Godot, Unity, GameMaker, Construct, Scratch (via TurboWarp packager) and so on.
 
 ## 1. Make a folder for your game

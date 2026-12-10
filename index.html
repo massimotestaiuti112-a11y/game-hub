@@ -1,42 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Game Hub</title>
-  <meta name="description" content="A tiny hub for games made by friends.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Hub · Games made by friends</title>
+  <meta name="description" content="A hub for small games made by friends. Drop in your .html game and everyone can play it.">
+  <meta name="theme-color" content="#07070a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/theme.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="./"><span class="brand-mark">▶</span>Game Hub</a>
+      <a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>Game Hub</a>
       <span class="spacer"></span>
-      <a class="btn" href="https://github.com/massimotestaiuti112-a11y/game-hub/blob/main/CONTRIBUTING.md">Add a game</a>
-      <button class="btn icon-btn" id="theme-toggle" type="button">☾</button>
+      <a class="btn hide-sm" href="#games">Browse</a>
+      <button class="btn btn-light" id="add-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a game
+      </button>
+      <button class="btn icon-btn" id="theme-toggle" type="button"></button>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>Games made by friends.</h1>
-      <p>Pick something and play. Made one yourself? Drop it in and it shows up here.</p>
+      <span class="eyebrow"><span class="dot"></span>Open to friends · drop an .html file to add yours</span>
+      <h1>Games made <em class="grad-text">by friends.</em></h1>
+      <p class="lede">Little worlds built by people you know. Press play, beat their high score, then drop in something of your own.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#games">Start playing</a>
+        <button class="btn btn-lg" id="hero-add" type="button">Drop in your game</button>
+      </div>
+      <p class="hero-stats" id="stats"></p>
     </section>
 
-    <div class="toolbar">
-      <input class="search" id="search" type="search" placeholder="Search games  ( / )" aria-label="Search games" autocomplete="off">
-      <div class="chips" id="chips"></div>
-    </div>
+    <div id="featured"></div>
 
-    <section class="grid" id="grid" aria-live="polite"></section>
+    <section id="games">
+      <div class="section-head">
+        <h2>All <span class="serif">games</span></h2>
+        <span class="spacer"></span>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="search" id="search" type="search" placeholder="Search games or makers" aria-label="Search games" autocomplete="off">
+          <span class="kbd hide-sm">/</span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add your game: drop or choose an HTML file">
+      <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div>
+      <h2>Made something? <span class="serif grad-text">Drop it in.</span></h2>
+      <p>Drag your game's .html file anywhere on this page, give it a name, and it's live for everyone.</p>
+      <span class="btn btn-light">Choose a file</span>
+      <p class="fine">Single .html file up to 4 MB · games with lots of files go in through <a href="https://github.com/massimotestaiuti112-a11y/game-hub/blob/main/CONTRIBUTING.md">GitHub</a></p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span id="count"></span>
-      <span>Every game runs in a sandbox. <a href="https://github.com/massimotestaiuti112-a11y/game-hub/blob/main/CONTRIBUTING.md">How to add yours</a></span>
+      <span>Game Hub · made with friends</span>
+      <span>Every game runs in its own sandbox · <a href="https://github.com/massimotestaiuti112-a11y/game-hub">Source</a></span>
     </div>
   </footer>
 

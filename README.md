@@ -1,11 +1,21 @@
 # Game Hub
 
-A tiny, minimalist hub for browser games made by friends. Pick a game, play it right in the page. Made one yourself? Add a folder and it shows up.
+A hub for browser games made by friends. Pick a game and play it right in the page. Made one yourself? Drag its `.html` file onto the site, give it a name, and it's live for everyone.
 
-- No build step, no backend, no dependencies. Just HTML, CSS and a little JavaScript.
-- Light and dark mode (follows your system, with a toggle).
-- Works on phones, tablets and desktops.
+- Drag and drop: drop a single `.html` game anywhere on the page, try it, then publish it.
+- Dark-first design with a light mode (follows your system, with a toggle). Works on phones too.
 - Every game runs in a sandboxed frame, so a game can't mess with the hub or other games.
+- No build step. Plain HTML, CSS and JavaScript, plus three tiny serverless functions that store dropped games.
+
+## Where dropped games are saved
+
+Dropped games are stored with [Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/) by the functions in `netlify/functions/`. That means drag-and-drop publishing works when the hub runs on **Netlify**:
+
+1. Create a Netlify site from this repo (no build command, publish directory `.`).
+2. In the site's settings, add an environment variable `HUB_PASSCODE` with a passcode you share with friends. Uploading and removing games asks for it, so strangers can't post to your hub.
+3. Redeploy. The site now accepts drops.
+
+Without `HUB_PASSCODE`, or on a static host like GitHub Pages, the hub still works: built-in games play, and a dropped file can be played on that device, but it isn't saved for others.
 
 ## Run it on your computer
 
@@ -30,14 +40,17 @@ It's a plain static site, so any static host works:
 
 ## Add a game
 
-The short version: copy `games/_template/` to `games/your-game-name/`, put your game in it, fill in `game.json`, and add `"your-game-name"` to `games/index.json`. The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md).
+- **One `.html` file (up to 4 MB):** drag it onto the hub, or press **Add a game**.
+- **A game with many files** (images, sounds, an engine export): add it as a folder through GitHub. Copy `games/_template/` to `games/your-game-name/`, fill in `game.json`, and add `"your-game-name"` to `games/index.json`. The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it's put together
 
 ```
-index.html            the game list
-play.html             plays one game: play.html?game=<folder>
+index.html            the game list and drop zone
+play.html             plays one game: play.html?game=<folder> or play.html?u=<uploaded id>
 assets/               styles and the hub's scripts
+netlify/              functions that save, list, serve and remove dropped games
+netlify.toml          Netlify settings
 games/index.json      which games show up, in order
 games/<name>/         one folder per game, with game.json + the game itself
 games/_template/      a starter to copy
