@@ -1,0 +1,10 @@
+{
+  "title": "My Game",
+  "author": "Your name",
+  "description": "One or two sentences about your game.",
+  "entry": "index.html",
+  "thumbnail": "",
+  "tags": ["arcade"],
+  "controls": "Mouse to move.",
+  "aspect": "16 / 10"
+}

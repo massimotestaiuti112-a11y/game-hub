@@ -1,0 +1,10 @@
+{
+  "title": "Snake",
+  "author": "Massi",
+  "description": "The classic. Eat, grow, don't bite yourself. Gets faster the longer you last.",
+  "entry": "index.html",
+  "thumbnail": "thumb.svg",
+  "tags": ["arcade", "classic"],
+  "controls": "Arrow keys or WASD. On a phone, swipe.",
+  "aspect": "1 / 1"
+}

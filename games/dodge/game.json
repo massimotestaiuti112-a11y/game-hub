@@ -1,0 +1,10 @@
+{
+  "title": "Dodge",
+  "author": "Massi",
+  "description": "Blocks fall faster and faster. Slide out of the way and see how long you last.",
+  "entry": "index.html",
+  "thumbnail": "thumb.svg",
+  "tags": ["arcade", "reflex"],
+  "controls": "Arrow keys or A/D to move, space to start. Or just move your mouse or finger.",
+  "aspect": "16 / 10"
+}
